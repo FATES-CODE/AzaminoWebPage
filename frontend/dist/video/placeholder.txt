@@ -1,0 +1,4 @@
+This folder is for video assets.
+Please drop your custom MP4 video files here:
+- hero-bg.mp4 (Background video for the Hero section. We recommend using a high-quality free stock video of a container ship, port logistics, or food trading/wholesale markets).
+- brand-video.mp4 (Promotional video played inside the modal popup. We recommend a corporate video of your food trading business).

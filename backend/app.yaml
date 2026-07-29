@@ -1,0 +1,10 @@
+runtime: java17
+instance_class: F1
+
+# Entrypoint for Spring Boot executable JAR
+entrypoint: java -jar target/carefood-0.0.1-SNAPSHOT.jar
+
+# Limit scaling to stay within the 24/7 GCP Always Free Tier
+automatic_scaling:
+  max_instances: 1
+
