@@ -4,6 +4,9 @@ function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isNavHovered, setIsNavHovered] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isHome, setIsHome] = useState(
+    window.location.hash === '' || window.location.hash === '#/' || window.location.hash === '#hero'
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,9 +16,21 @@ function Header() {
         setScrolled(false);
       }
     };
+
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      setIsHome(hash === '' || hash === '#/' || hash === '#hero');
+    };
+
     window.addEventListener('scroll', handleScroll);
+    window.addEventListener('hashchange', handleHashChange);
+    
+    // Initial check
+    handleHashChange();
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);
 
@@ -26,16 +41,19 @@ function Header() {
   return (
     <header
       id="main-header"
-      className={`${scrolled ? 'scrolled' : ''} ${isNavHovered ? 'nav-active-blur' : ''}`}
-      onMouseEnter={() => setIsNavHovered(true)}
+      className={`${scrolled ? 'scrolled' : ''} ${isNavHovered ? 'nav-active-blur' : ''} ${isHome && !scrolled ? 'home-top' : ''}`}
+      onMouseEnter={() => {
+        if (!(isHome && !scrolled)) {
+          setIsNavHovered(true);
+        }
+      }}
       onMouseLeave={() => {
         setIsNavHovered(false);
       }}
     >
       <div className="header-container">
         <a href="#hero" className="logo">
-          <i className="fa-solid fa-seedling"></i> AZAMINO<span>.</span>
-        </a>
+          <img src ="/images/Azamino.png" /></a>
 
         <nav className={`nav-bar ${isMobileMenuOpen ? 'mobile-active' : ''}`} style={isMobileMenuOpen ? {
           display: 'flex',
@@ -48,17 +66,36 @@ function Header() {
           padding: '1.5rem'
         } : {}}>
           <ul className="nav-menu" style={isMobileMenuOpen ? { flexDirection: 'column', gap: '1.2rem' } : {}}>
-            <li>
-              <a href="#hero" className="nav-link">ABOUT</a>
+            <li className="nav-item">
+              <a href="/#hero" className="nav-link">ABOUT</a>
+              <ul className="nav-dropdown">
+                <li><a href="#/about/greeting">인사말</a></li>
+                <li><a href="#/about/overview">회사개요</a></li>
+                <li><a href="#/about/ci">CI</a></li>
+              </ul>
             </li>
-            <li>
-              <a href="#values" className="nav-link">BRAND</a>
+            <li className="nav-item">
+              <a href="/#values" className="nav-link">BRAND</a>
+              <ul className="nav-dropdown">
+                <li><a href="#/brand/carefood">개호식</a></li>
+                <li><a href="#/brand/product1">다른 제품1</a></li>
+                <li><a href="#/brand/product2">다른 제품2</a></li>
+              </ul>
             </li>
-            <li>
-              <a href="#tracking" className="nav-link">NEWS</a>
+            <li className="nav-item">
+              <a href="/#tracking" className="nav-link">NEWS</a>
+              <ul className="nav-dropdown">
+                <li><a href="#/news/inquiry">문의사항</a></li>
+                <li><a href="#/news/location">오시는 길</a></li>
+              </ul>
             </li>
-            <li>
-              <a href="#contact" className="nav-link">COMMUNITY</a>
+            <li className="nav-item">
+              <a href="/#contact" className="nav-link">COMMUNITY</a>
+              <ul className="nav-dropdown">
+                <li><a href="#/community/guide">업무가이드</a></li>
+                <li><a href="#/community/shortcut">바로가기</a></li>
+                <li><a href="#/community/partners">협력사</a></li>
+              </ul>
             </li>
           </ul>
         </nav>
@@ -69,40 +106,9 @@ function Header() {
             <option>ENG</option>
             <option>JPN</option>
           </select>
-          <a href="#contact" className="contact-btn">상담 신청하기</a>
-          <button 
-            className="hamburger" 
-            id="menu-toggle" 
-            aria-label="Toggle Navigation" 
-            onClick={toggleMobileMenu}
-          >
-            &#9776;
-          </button>
         </div>
       </div>
-      <div className="gnb-sub-panel">
-        <div className="gnb-sub-container">
-          <ul className="gnb-sub-column">
-            <li><a href="#hero">인사말</a></li>
-            <li><a href="#hero">회사개요</a></li>
-            <li><a href="#hero">CI</a></li>
-          </ul>
-          <ul className="gnb-sub-column">
-            <li><a href="#values">개호식</a></li>
-            <li><a href="#values">다른 제품1</a></li>
-            <li><a href="#values">다른 제품2</a></li>
-          </ul>
-          <ul className="gnb-sub-column">
-            <li><a href="#tracking">문의사항</a></li>
-            <li><a href="#tracking">오시는 길</a></li>
-          </ul>
-          <ul className="gnb-sub-column">
-            <li><a href="#services">업무가이드</a></li>
-            <li><a href="#services">바로가기</a></li>
-            <li><a href="#services">협력사</a></li>
-          </ul>
-        </div>
-      </div>
+      <div className="gnb-sub-panel"></div>
     </header>
   );
 }

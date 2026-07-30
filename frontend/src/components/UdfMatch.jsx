@@ -7,7 +7,7 @@ function UdfMatch({ onMatchCompleted }) {
 
   const handleRunMatch = () => {
     if (!chewLevel) {
-      alert('저작 능력 단계를 선택해 주세요.');
+      alert('씹는 수준을 선택해주세요');
       return;
     }
 
@@ -63,15 +63,11 @@ function UdfMatch({ onMatchCompleted }) {
     <section className="digital-services-sec" id="tracking">
       <div className="section-container">
         <div className="section-header">
-          <h2>아자미노 마인드</h2>
-          <p>서로의 기분을 공유하는 마인드를 갖고, 새로운 일에 도전하는 정신을 갖자</p>
         </div>
-
         <div className="grid-two-cols">
           <div className="glass-card">
             <div className="card-top">
               <div className="card-tag"><em>UDF진단</em></div>
-              <h3>UDF진단</h3>
               <p className="card-desc"></p>
 
               {!matchResult ? (
