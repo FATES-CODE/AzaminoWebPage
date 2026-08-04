@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import BrandIntro from './components/BrandIntro';
 import Values from './components/Values';
 import UdfMatch from './components/UdfMatch';
+import Network from './components/network';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import VideoModal from './components/VideoModal';
@@ -90,9 +92,9 @@ function App() {
         return (
           <>
             <Hero />
+            <BrandIntro />
             <Values />
-
-
+            <Network />
             <Contact
               formData={formData}
               setFormData={setFormData}

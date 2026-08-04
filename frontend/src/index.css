@@ -560,9 +560,73 @@ section {
   margin: 0 auto;
 }
 
+/* Brand Philosophy Intro Section */
+.brand-intro-sec {
+  background-color: #ebf8eb;
+  padding: 10rem 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand-intro-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.brand-intro-wrapper .intro-tag {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3b82f6; /* Vibrant blue from screenshot */
+  letter-spacing: 0.05em;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.reveal-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.reveal-text {
+  font-family: var(--font-sans); /* Clean bold sans-serif matching screenshot */
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: rgba(0, 0, 0, 0.16); /* Exact base gray color matching screenshot */
+  background: linear-gradient(to right, #000000 0%, #000000 100%) no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 0% 100%;
+  transition: none; /* Removed transition to avoid conflict with GSAP scrub */
+}
+
+/* Responsive adjustment for mobile screen */
+@media (max-width: 992px) {
+  .brand-intro-sec {
+    padding: 8rem 1.5rem;
+  }
+  .reveal-text {
+    font-size: 2.2rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-intro-sec {
+    padding: 6rem 1rem;
+  }
+  .reveal-text {
+    font-size: 1.6rem;
+    line-height: 1.4;
+  }
+}
+
 /* Brand Values */
 .values-sec {
-  background-color: #f4f8f6;
+  background-color: #ebf8eb;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -698,7 +762,7 @@ section {
 }
 
 .quiz-option {
-  background: #f8faf9;
+  background: #ebf8eb;
   border: 1px solid #e2ede8;
   padding: 0.8rem 1.2rem;
   border-radius: 6px;
@@ -1058,131 +1122,259 @@ section {
 
 /* Care Network */
 .network-sec {
-  background-color: var(--color-bg-dark);
-  border-top: 1px solid var(--color-border);
+  background-color: #f3ecec;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6rem 0;
+  color: #ffffff;
 }
 
-.network-grid {
-  display: grid;
-  grid-template-columns: 4fr 5fr;
-  gap: 4rem;
-  align-items: center;
+.network-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.network-text-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.network-header h3 {
+  font-size: 2.8rem;
+  color: #ffffff;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
 }
 
-.network-text-wrap h3 {
-  font-size: 2.5rem;
-  color: var(--color-text-dark);
-}
-
-.network-text-wrap h3 em {
+.network-header h3 em {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-light);
 }
 
-.network-text-wrap p {
-  font-family: var(--font-serif);
-  color: var(--color-text-muted);
+.network-header p {
+  color: #a0aec0;
+  font-size: 1.1rem;
   line-height: 1.8;
-  font-size: 1.05rem;
 }
 
-.map-container {
+.network-map-wrapper {
   position: relative;
   width: 100%;
-  height: 400px;
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 30px var(--color-shadow);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.map-svg {
+.map-bg-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.map-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.map-line {
-  stroke: rgba(16, 185, 129, 0.3);
+
+
+.network-map-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.route-path {
+  fill: none;
+  stroke: var(--color-primary-light);
   stroke-width: 1.5;
-  stroke-dasharray: 5, 5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 6;
+  animation: routeFlow 15s linear infinite;
+  opacity: 0.6;
 }
 
-.map-pin {
-  cursor: pointer;
+@keyframes routeFlow {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.pin-circle-bg {
-  fill: var(--color-primary);
-  opacity: 0.2;
-  animation: radarPulse 2s infinite ease-out;
-  transform-origin: center;
+.pulse-ring-svg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1;
+  opacity: 0;
 }
 
-@keyframes radarPulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(3); opacity: 0; }
+.pulse-ring-svg.ring-1 {
+  animation: svgPulse 3s infinite cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.pin-circle {
-  fill: var(--color-primary);
+.pulse-ring-svg.ring-2 {
+  animation: svgPulse 3s infinite cubic-bezier(0.165, 0.84, 0.44, 1);
+  animation-delay: 1s;
 }
 
-.pin-text {
-  font-size: 10px;
-  fill: #fff;
-  font-weight: 600;
+.pulse-ring-svg.ring-3 {
+  animation: svgPulse 3s infinite cubic-bezier(0.165, 0.84, 0.44, 1);
+  animation-delay: 2s;
+}
+
+/* For main hubs (KOR, JPN, USA) let's make them primary color and larger */
+.hub-main .pulse-ring-svg {
+  stroke: var(--color-primary-light);
+  stroke-width: 1.5;
+}
+
+.hub-main .node-dot {
+  fill: #ffffff;
+  r: 5px;
+}
+
+.hub-sub .pulse-ring-svg {
+  stroke: rgba(255, 255, 255, 0.6);
+}
+
+.hub-sub .node-dot {
+  fill: rgba(255, 255, 255, 0.8);
+  r: 3px;
+}
+
+@keyframes svgPulse {
+  0% {
+    r: 4px;
+    opacity: 0.8;
+  }
+  100% {
+    r: 35px;
+    opacity: 0;
+  }
+}
+
+.node-label {
+  font-size: 11px;
+  fill: #ffffff;
+  font-weight: 700;
   text-anchor: middle;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+  filter: drop-shadow(0px 1px 3px rgba(0, 0, 0, 0.9));
 }
 
-.map-popup {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid var(--color-primary);
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
-  padding: 1.2rem;
-  border-radius: 6px;
-  backdrop-filter: blur(10px);
-  animation: fadeIn 0.3s ease;
-  z-index: 10;
+/* Statistics Grid */
+.network-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.map-popup h4 {
-  color: var(--color-primary);
-  margin-bottom: 0.4rem;
-  font-size: 1.1rem;
+.stat-card {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
 }
 
-.map-popup p {
+.stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.stat-number {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 30%, #a0aec0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
   font-size: 0.85rem;
-  color: var(--color-text-light);
-  line-height: 1.4;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
 }
 
-.popup-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  font-size: 0.9rem;
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
 }
 
-.popup-close:hover {
-  color: var(--color-text-dark);
+/* Responsive */
+@media (max-width: 992px) {
+  .network-stats-grid {
+    gap: 1.5rem;
+  }
+  .stat-number {
+    font-size: 3.5rem;
+  }
+  .stat-value {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .network-sec {
+    padding: 4rem 0;
+  }
+  .network-header h3 {
+    font-size: 2.2rem;
+  }
+  .network-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .stat-card {
+    padding: 1.2rem;
+  }
+  .stat-number {
+    font-size: 3.2rem;
+  }
+  @keyframes pulseOut {
+    0% {
+      width: 10px;
+      height: 10px;
+      opacity: 0.8;
+    }
+    100% {
+      width: 80px;
+      height: 80px;
+      opacity: 0;
+    }
+  }
 }
 
 /* Contact / Consultation Form */

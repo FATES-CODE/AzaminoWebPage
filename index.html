@@ -87,6 +87,21 @@
             </div>
         </section>
 
+        <!-- Brand Philosophy (Scroll Reveal Text) -->
+        <section class="brand-intro-sec" id="brand-intro">
+            <div class="section-container">
+                <div class="brand-intro-wrapper">
+                    <div class="brand-intro-image-box">
+                        <img src="./images/cash.png" class="reveal-image" alt="Cash Illustration" />
+                    </div>
+                    <span class="intro-tag">Who We Are</span>
+                    <div class="reveal-text-container">
+                        <h2 class="reveal-text">고객가치 향상을 추구하는 글로벌 물류기업</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Values Section -->
         <section class="values-sec" id="values">
             <div class="section-container">
@@ -319,56 +334,155 @@
         <!-- Care Network Section -->
         <section class="network-sec" id="network">
             <div class="section-container">
-                <div class="network-grid">
-                    <div class="network-text-wrap">
-                        <h3>Azamino <em>Care Network</em></h3>
-                        <p>우리는 청정 식자재 산지 관리부터 엄격한 HACCP 규격의 센트럴 키친, 전국적인 콜드체인 유통 시스템까지 원스톱으로 관리합니다.</p>
-                        <p>기술적 완성도를 높이기 위해 일본 요코하마 실버푸드 연구 센터와 학술 제휴를 맺어 동아시아 고령자 연하력 최적화 데이터를 교류하고 있습니다.</p>
-                        <p style="color: var(--color-accent); font-size: 0.9rem; font-weight: 600;">
-                            <i class="fa-solid fa-map-pin"></i> 지도상의 지점을 클릭해 네트워크 허브 정보를 확인하세요.
-                        </p>
+                <div class="network-header">
+                    <div class="card-tag">GLOBAL REACH</div>
+                    <h3>Azamino <em>Global Network</em></h3>
+                    <p>아자미노는 한국, 일본, 미국을 기점으로 전 세계 주요 거점을 연결하는 글로벌 저온 물류 및 무역망을 구축하여 고품질 케어푸드를 안정적으로 공급합니다.</p>
+                </div>
+
+                <div class="network-map-wrapper">
+                    <!-- Map Image Background -->
+                    <div class="map-bg-container">
+                        <img 
+                            src="./images/world_map_network.jpg" 
+                            alt="Azamino Global Network Map" 
+                            class="map-bg-image"
+                        >
                     </div>
 
-                    <div class="map-container">
-                        <svg class="map-svg" viewBox="0 0 500 350">
-                            <!-- Simulated Lines -->
-                            <line x1="160" y1="140" x2="90" y2="170" class="map-line" />
-                            <line x1="160" y1="140" x2="230" y2="220" class="map-line" />
-                            <line x1="160" y1="140" x2="420" y2="280" class="map-line" />
-                            
-                            <!-- Land shapes -->
-                            <path d="M 50,50 Q 80,100 120,80 T 200,120 T 300,190" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="6" />
-                            <path d="M 380,220 Q 420,260 460,240" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="6" />
+                    <!-- SVG Overlay for Trade Routes and Pulsing Nodes -->
+                    <svg class="network-map-svg" viewBox="0 0 1000 562.5">
+                        <!-- SVG Filter for Glowing Effect -->
+                        <defs>
+                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
 
-                            <!-- Interactive Pins -->
-                            <g class="map-pin" data-id="1">
-                                <circle cx="160" cy="140" r="12" class="pin-circle-bg" />
-                                <circle cx="160" cy="140" r="4" class="pin-circle" />
-                                <text x="160" y="130" class="pin-text">1</text>
-                            </g>
-                            <g class="map-pin" data-id="2">
-                                <circle cx="90" cy="170" r="12" class="pin-circle-bg" />
-                                <circle cx="90" cy="170" r="4" class="pin-circle" />
-                                <text x="90" y="160" class="pin-text">2</text>
-                            </g>
-                            <g class="map-pin" data-id="3">
-                                <circle cx="230" cy="220" r="12" class="pin-circle-bg" />
-                                <circle cx="230" cy="220" r="4" class="pin-circle" />
-                                <text x="230" y="210" class="pin-text">3</text>
-                            </g>
-                            <g class="map-pin" data-id="4">
-                                <circle cx="420" cy="280" r="12" class="pin-circle-bg" />
-                                <circle cx="420" cy="280" r="4" class="pin-circle" />
-                                <text x="420" y="270" class="pin-text">4</text>
-                            </g>
-                        </svg>
+                        <!-- Trade Route Paths -->
+                        <g class="map-routes">
+                            <!-- KOR <-> JPN -->
+                            <path d="M 445 253 Q 462.5 240 480 256" class="route-path" />
+                            <!-- JPN <-> USA West -->
+                            <path d="M 480 256 Q 627.5 200 775 270" class="route-path" />
+                            <!-- KOR <-> USA West -->
+                            <path d="M 445 253 Q 610 170 775 270" class="route-path" />
+                            <!-- KOR <-> Hong Kong -->
+                            <path d="M 445 253 Q 430 270 415 290" class="route-path" />
+                            <!-- Hong Kong <-> Singapore -->
+                            <path d="M 415 290 Q 410 330 420 370" class="route-path" />
+                            <!-- Singapore <-> Australia -->
+                            <path d="M 420 370 Q 470 415 520 460" class="route-path" />
+                            <!-- Hong Kong <-> India -->
+                            <path d="M 415 290 Q 380 300 345 310" class="route-path" />
+                            <!-- India <-> Middle East -->
+                            <path d="M 345 310 Q 315 295 290 280" class="route-path" />
+                            <!-- Middle East <-> Europe -->
+                            <path d="M 290 280 Q 200 220 110 180" class="route-path" />
+                            <!-- USA West <-> USA East -->
+                            <path d="M 775 270 Q 817.5 240 860 240" class="route-path" />
+                            <!-- USA East <-> South America -->
+                            <path d="M 860 240 Q 880 335 890 430" class="route-path" />
+                        </g>
 
-                        <!-- Map details popup (handled in main.js) -->
-                        <div id="map-popup-box" class="map-popup" style="display: none;">
-                            <button id="popup-close-btn" class="popup-close">&times;</button>
-                            <h4 id="popup-title">허브 이름</h4>
-                            <p id="popup-desc">세부 정보 설명이 여기에 표시됩니다.</p>
-                        </div>
+                        <!-- Pulsing Nodes / Ports -->
+                        <g class="map-nodes">
+                            <!-- MAIN HUB: KOR -->
+                            <g class="map-node hub-main">
+                                <circle cx="445" cy="253" r="30" class="pulse-ring-svg ring-1" />
+                                <circle cx="445" cy="253" r="20" class="pulse-ring-svg ring-2" />
+                                <circle cx="445" cy="253" r="5" class="node-dot" filter="url(#glow)" />
+                                <text x="445" y="275" class="node-label">KOR</text>
+                            </g>
+
+                            <!-- MAIN HUB: JPN -->
+                            <g class="map-node hub-main">
+                                <circle cx="480" cy="256" r="30" class="pulse-ring-svg ring-1" />
+                                <circle cx="480" cy="256" r="20" class="pulse-ring-svg ring-2" />
+                                <circle cx="480" cy="256" r="5" class="node-dot" filter="url(#glow)" />
+                                <text x="480" y="278" class="node-label">JPN</text>
+                            </g>
+
+                            <!-- MAIN HUB: USA (West) -->
+                            <g class="map-node hub-main">
+                                <circle cx="775" cy="270" r="30" class="pulse-ring-svg ring-1" />
+                                <circle cx="775" cy="270" r="20" class="pulse-ring-svg ring-2" />
+                                <circle cx="775" cy="270" r="5" class="node-dot" filter="url(#glow)" />
+                                <text x="775" y="292" class="node-label">USA</text>
+                            </g>
+
+                            <!-- SUB HUB: SGP (Singapore) -->
+                            <g class="map-node hub-sub">
+                                <circle cx="420" cy="370" r="20" class="pulse-ring-svg ring-1" />
+                                <circle cx="420" cy="370" r="3" class="node-dot" />
+                                <text x="420" y="388" class="node-label">SGP</text>
+                            </g>
+
+                            <!-- SUB HUB: HKG (Hong Kong) -->
+                            <g class="map-node hub-sub">
+                                <circle cx="415" cy="290" r="20" class="pulse-ring-svg ring-1" />
+                                <circle cx="415" cy="290" r="3" class="node-dot" />
+                                <text x="415" y="308" class="node-label">HKG</text>
+                            </g>
+
+                            <!-- SUB HUB: AUS (Australia) -->
+                            <g class="map-node hub-sub">
+                                <circle cx="520" cy="460" r="20" class="pulse-ring-svg ring-1" />
+                                <circle cx="520" cy="460" r="3" class="node-dot" />
+                                <text x="520" y="478" class="node-label">AUS</text>
+                            </g>
+
+                            <!-- SUB HUB: IND (India) -->
+                            <g class="map-node hub-sub">
+                                <circle cx="345" cy="310" r="20" class="pulse-ring-svg ring-1" />
+                                <circle cx="345" cy="310" r="3" class="node-dot" />
+                                <text x="345" y="328" class="node-label">IND</text>
+                            </g>
+
+                            <!-- SUB HUB: MEA (Dubai) -->
+                            <g class="map-node hub-sub">
+                                <circle cx="290" cy="280" r="20" class="pulse-ring-svg ring-1" />
+                                <circle cx="290" cy="280" r="3" class="node-dot" />
+                                <text x="290" y="298" class="node-label">MEA</text>
+                            </g>
+
+                            <!-- SUB HUB: EUR (Rotterdam) -->
+                            <g class="map-node hub-sub">
+                                <circle cx="110" cy="180" r="20" class="pulse-ring-svg ring-1" />
+                                <circle cx="110" cy="180" r="3" class="node-dot" />
+                                <text x="110" y="198" className="node-label">EUR</text>
+                            </g>
+
+                            <!-- SUB HUB: SAM (Brazil) -->
+                            <g class="map-node hub-sub">
+                                <circle cx="890" cy="430" r="20" class="pulse-ring-svg ring-1" />
+                                <circle cx="890" cy="430" r="3" class="node-dot" />
+                                <text x="890" y="448" className="node-label">SAM</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Statistics Section -->
+                <div class="network-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Global Network</div>
+                        <div class="stat-value">KOR, JPN, USA & 12+ Nodes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">05</div>
+                        <div class="stat-label">Logistics Services</div>
+                        <div class="stat-value">OCEAN, AIR, LAND, PROJECT, 3PL</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1,961</div>
+                        <div class="stat-label">Established</div>
+                        <div class="stat-value">Since 2012</div>
                     </div>
                 </div>
             </div>
@@ -520,6 +634,8 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="./js/main.js"></script>
 </body>
 </html>

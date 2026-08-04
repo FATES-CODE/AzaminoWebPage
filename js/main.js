@@ -345,4 +345,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // ==========================================
+    // GSAP Scroll Reveal Text Animation
+    // ==========================================
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.refresh();
+        
+        const revealTexts = gsap.utils.toArray('.reveal-text');
+        revealTexts.forEach((text) => {
+            gsap.to(text, {
+                backgroundSize: '100% 100%',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: text,
+                    start: 'top 80%',
+                    end: 'bottom 50%',
+                    scrub: true,
+                }
+            });
+        });
+    }
+
 });

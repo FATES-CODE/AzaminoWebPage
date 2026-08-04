@@ -1,8 +1,10 @@
 com\azamino\carefood\service\EmailService.class
 com\azamino\carefood\controller\ConsultationController.class
+com\azamino\carefood\controller\VimeoController.class
 com\azamino\carefood\entity\ConsultationRequest.class
 com\azamino\carefood\entity\DeliveryStatus$DeliveryStatusBuilder.class
 com\azamino\carefood\CareFoodApplication.class
+com\azamino\carefood\service\VimeoService.class
 com\azamino\carefood\repository\ConsultationRepository.class
 com\azamino\carefood\entity\DeliveryStatus.class
 com\azamino\carefood\entity\ConsultationRequest$ConsultationRequestBuilder.class
