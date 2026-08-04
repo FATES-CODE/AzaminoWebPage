@@ -110,7 +110,9 @@ function App() {
       <Header />
       {renderContent()}
       <Footer />
-      <VideoModal videoUrl={currentVideoUrl} onClose={() => setCurrentVideoUrl(null)} />
+      {currentVideoUrl && (
+        <VideoModal videoUrl={currentVideoUrl} onClose={() => setCurrentVideoUrl(null)} />
+      )}
     </div>
   );
 }

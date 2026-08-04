@@ -1,42 +1,83 @@
-# GCP App Engine 서버 정지 및 유지보수/업데이트 매뉴얼 (GAE Maintenance & Update Guide)
+# GCP Cloud Run 서버 관리 및 유지보수/업데이트 매뉴얼 (Cloud Run Maintenance & Update Guide)
 
-홈페이지 배포 후 새로운 기능을 추가하거나 수정을 할 때, 운영 중인 서버를 다루는 방법(서버 정지, 업데이트, 무중단 배포)에 대해 설명합니다.
+홈페이지 배포 후 새로운 기능을 추가하거나 수정을 할 때, 운영 중인 서버를 다루는 방법(업데이트, 서버 정지, 비용 관리)에 대해 설명합니다.
 
 ---
 
-## 1. 업데이트할 때: 운영 중인 GCP 서버를 내릴 필요가 없습니다! (무중단 배포)
+## 1. 업데이트할 때: 무중단 배포 (Zero-Downtime Deployment)
 
-구글 앱 엔진(App Engine)은 **무중단 배포(Zero-Downtime Deployment)**를 지원합니다. 따라서 새로운 기능 추가나 코드 수정 시 현재 돌아가고 있는 라이브 서버를 미리 정지시킬 필요가 전혀 없습니다.
+Cloud Run은 **무중단 배포**를 기본 지원합니다. 새 버전을 배포하면 새로운 컨테이너가 준비 완료된 후에야 트래픽이 전환됩니다.
 
 ### 🔄 추천하는 기능 추가 & 업데이트 작업 흐름:
 1. **로컬 개발 및 테스트**:
-   - PC에서 **[run.bat](file:///g:/マイドライブ/azamino_homepage/run.bat)**를 실행하여 로컬 환경에서 사이트를 켭니다 (`http://localhost:5173`).
+   - PC에서 **run.bat**를 실행하여 로컬 환경에서 사이트를 켭니다 (`http://localhost:5173`).
    - 새로운 기능을 추가하고 로컬 화면에서 완벽하게 동작하는지 테스트합니다.
 2. **배포 실행**:
-   - 수정이 완료되면 **[deploy-gcp.bat](file:///g:/マイドライブ/azamino_homepage/deploy-gcp.bat)**를 더블클릭해 재배포합니다.
-3. **자동 버전 교체 (GCP)**:
-   - 구글 클라우드가 백그라운드에서 새 버전을 안전하게 빌드하고 인스턴스를 준비합니다.
-   - 새 버전 구동이 완벽히 준비되면, 구글의 로드밸런서가 기존 접속자들은 이전 버전으로 안내하고 새 접속자들은 자동으로 새 버전으로 연결해 줍니다.
-   - 모든 전환이 끝나면 이전 버전 인스턴스는 자동으로 정지됩니다. 접속자는 끊김 없이 자연스럽게 업데이트된 화면을 보게 됩니다.
+   - 수정이 완료되면 **deploy-gcp.bat**를 더블클릭해 재배포합니다.
+3. **자동 버전 교체 (Cloud Run)**:
+   - Cloud Build가 새 Docker 이미지를 빌드합니다.
+   - 새 이미지가 준비되면 Cloud Run이 자동으로 새 컨테이너를 시작합니다.
+   - 새 컨테이너가 헬스체크를 통과하면 트래픽이 새 버전으로 전환됩니다.
+   - 이전 컨테이너는 진행 중인 요청 처리 후 자동으로 종료됩니다.
+   - **접속자는 끊김 없이 자연스럽게 업데이트된 화면을 보게 됩니다.**
 
 ---
 
-## 2. 라이브 서버를 완전히 내리고(끄고) 싶은 경우
+## 2. 비용 관리: Cloud Run의 장점
 
-사이트 점검, 임시 폐쇄 또는 비용 발생을 방지하기 위해 홈페이지 접속을 완전히 차단하고 서버를 완전히 정지하고 싶다면 다음 두 가지 방법을 사용합니다.
+Cloud Run은 App Engine과 달리 **사용한 만큼만 과금**됩니다.
 
-### 방법 A: 애플리케이션 일시 정지 (가장 간단하고 권장됨)
-사이트 접속 시 `503 Service Unavailable` 에러를 띄우고 모든 계산 인스턴스를 종료합니다. (데이터나 소스코드는 보존되며 청구 비용이 정지됩니다.)
+### 💰 핵심 비용 구조:
+- **min-instances=0** 설정으로, 접속자가 없으면 인스턴스가 0개로 축소됩니다.
+- 인스턴스 0개일 때는 **비용이 전혀 발생하지 않습니다.**
+- 첫 접속 시 약 2-5초의 **콜드 스타트(Cold Start)** 지연이 있을 수 있습니다.
+- 매월 무료 티어: 200만 건 요청, 36만 vCPU-초, 18만 GiB-초 메모리.
 
-1. **[GCP App Engine 설정 페이지](https://console.cloud.google.com/appengine/settings)**로 이동합니다.
-2. 화면 상단의 **[Disable Application (애플리케이션 비활성화)]** 버튼을 클릭합니다.
-3. 확인 창이 뜨면 프로젝트 ID를 입력하고 비활성화를 확정합니다.
-4. **다시 켜려면**: 나중에 기능 추가나 유지보수가 끝나고 다시 열고 싶을 때 동일한 설정 창에서 **[Enable Application (애플리케이션 활성화)]**을 누르면 10초 이내에 정상 복구됩니다.
+> ⚠️ 콜드 스타트가 신경 쓰인다면, `deploy-gcp.bat`의 `--min-instances` 값을 `1`로 변경하면 항상 1개 인스턴스가 대기하여 즉시 응답합니다. 단, 이 경우 비용이 24/7 발생합니다.
 
-### 방법 B: 이전 버전 수동 정지 (버전 관리)
-App Engine은 배포할 때마다 새로운 **버전(Version)**이 생성됩니다. 특정 구버전이 계속 리소스를 차지하며 켜져 있는 것을 정지하고 싶을 때 사용합니다.
+---
 
-1. **[GCP App Engine 버전 페이지](https://console.cloud.google.com/appengine/versions)**로 이동합니다.
-2. 현재 트래픽을 100% 받고 있는 주 버전 외에, 구동 중인 다른 버전들의 체크박스를 선택합니다.
-3. 상단의 **[Stop (정지)]** 또는 **[Delete (삭제)]**를 클릭하여 종료합니다.
-   *(※ 현재 사용자가 접속 중인 활성화된 주 버전은 바로 정지할 수 없으며, 이를 정지하려면 새로운 버전을 배포해 트래픽을 넘기거나 '방법 A'를 통해 애플리케이션 전체를 비활성화해야 합니다.)*
+## 3. 라이브 서버를 완전히 내리고(끄고) 싶은 경우
+
+### 방법 A: 트래픽 차단 (서비스 유지, 접속만 차단)
+서비스 자체는 남겨두되, 모든 트래픽을 차단하고 싶을 때:
+```powershell
+gcloud run services update azamino-carefood --no-traffic --region=asia-northeast3 --project=cloudvisionapi-501907
+```
+**다시 켜려면:**
+```powershell
+gcloud run services update-traffic azamino-carefood --to-latest --region=asia-northeast3 --project=cloudvisionapi-501907
+```
+
+### 방법 B: 서비스 완전 삭제
+서비스를 완전히 삭제하고 싶을 때 (데이터 및 URL이 사라집니다):
+```powershell
+gcloud run services delete azamino-carefood --region=asia-northeast3 --project=cloudvisionapi-501907
+```
+
+### 방법 C: GCP 콘솔에서 관리 (GUI)
+1. **[GCP Cloud Run 콘솔](https://console.cloud.google.com/run)**으로 이동합니다.
+2. `azamino-carefood` 서비스를 클릭합니다.
+3. 상단의 **[Delete (삭제)]** 버튼 또는 **[Revisions]** 탭에서 개별 리비전을 관리할 수 있습니다.
+
+---
+
+## 4. 리비전(버전) 관리
+
+Cloud Run은 배포할 때마다 새로운 **리비전(Revision)**이 생성됩니다.
+
+### 리비전 목록 확인:
+```powershell
+gcloud run revisions list --service=azamino-carefood --region=asia-northeast3 --project=cloudvisionapi-501907
+```
+
+### 특정 리비전으로 롤백:
+문제가 발생했을 때 이전 버전으로 즉시 롤백할 수 있습니다:
+```powershell
+gcloud run services update-traffic azamino-carefood --to-revisions=이전리비전이름=100 --region=asia-northeast3 --project=cloudvisionapi-501907
+```
+
+### 오래된 리비전 삭제:
+```powershell
+gcloud run revisions delete 리비전이름 --region=asia-northeast3 --project=cloudvisionapi-501907
+```

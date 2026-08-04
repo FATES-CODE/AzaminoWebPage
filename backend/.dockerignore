@@ -1,0 +1,7 @@
+.git
+.gitignore
+.gcloudignore
+.idea
+target/
+app.yaml
+*.md

@@ -1,17 +1,19 @@
 @echo off
 chcp 65001 > nul
-title Azamino GCP Deployer
+title Azamino GCP Deployer (Cloud Run)
 echo ===================================================
-echo   Azamino Care Food GCP (App Engine) Deployer
+echo   Azamino Care Food GCP (Cloud Run) Deployer
 echo ===================================================
 echo.
 
 :: Setup environment variables
 set PROJECT_ID=cloudvisionapi-501907
+set REGION=asia-northeast3
+set SERVICE_NAME=azamino-carefood
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot
 set PATH=C:\Users\FATES\.gemini\antigravity\scratch\azamino_homepage\maven\apache-maven-3.9.6\bin;C:\Program Files\nodejs;%PATH%
 
-echo [1/4] Building React Frontend...
+echo [1/3] Building React Frontend...
 cd frontend
 call npm.cmd run build
 if %ERRORLEVEL% neq 0 (
@@ -22,7 +24,7 @@ if %ERRORLEVEL% neq 0 (
 cd ..
 
 echo.
-echo [2/4] Syncing Frontend Assets to Backend Static Directory...
+echo [2/3] Syncing Frontend Assets to Backend Static Directory...
 :: Remove old static assets if any
 if exist backend\src\main\resources\static rmdir /s /q backend\src\main\resources\static
 mkdir backend\src\main\resources\static
@@ -35,21 +37,24 @@ if %ERRORLEVEL% neq 0 (
 )
 
 echo.
-echo [3/4] Packaging Spring Boot Backend JAR...
+echo [3/3] Building and Deploying to Cloud Run (source-based)...
 cd backend
-call mvn.cmd clean package -DskipTests
+:: gcloud run deploy --source combines Cloud Build + Deploy in one step
+:: No need for separate 'gcloud builds submit' (avoids storage IAM issues)
+call gcloud.cmd run deploy %SERVICE_NAME% ^
+    --source . ^
+    --platform managed ^
+    --region %REGION% ^
+    --port 8080 ^
+    --memory 512Mi ^
+    --cpu 1 ^
+    --min-instances 0 ^
+    --max-instances 2 ^
+    --allow-unauthenticated ^
+    --project=%PROJECT_ID% ^
+    --quiet
 if %ERRORLEVEL% neq 0 (
-    echo [Error] Backend packaging failed!
-    pause
-    exit /b %ERRORLEVEL%
-)
-
-echo.
-echo [4/4] Deploying to Google App Engine...
-:: Run deploy command
-call gcloud.cmd app deploy app.yaml --project=%PROJECT_ID% --quiet
-if %ERRORLEVEL% neq 0 (
-    echo [Error] GCP Deployment failed!
+    echo [Error] Cloud Run deployment failed!
     pause
     exit /b %ERRORLEVEL%
 )
@@ -58,6 +63,8 @@ cd ..
 echo.
 echo ===================================================
 echo   Deployment Completed Successfully!
-echo   You can access the app via Google App Engine.
+echo   Service URL will be displayed above by gcloud.
+echo   (Format: https://%SERVICE_NAME%-xxxxx-%REGION%.a.run.app)
 echo ===================================================
 pause
+
