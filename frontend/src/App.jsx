@@ -91,7 +91,7 @@ function App() {
       default:
         return (
           <>
-            <BrandIntro />
+            <Hero />
             <Values />
             <Network />
             <Contact
