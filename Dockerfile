@@ -7,11 +7,11 @@ RUN apk add --no-cache maven
 WORKDIR /app
 
 # Copy pom first for dependency caching
-COPY pom.xml ./
+COPY backend/pom.xml ./
 RUN mvn dependency:resolve -B
 
 # Copy source and build (frontend static assets should already be in resources/static/)
-COPY src ./src
+COPY backend/src ./src
 RUN mvn clean package -DskipTests -B
 
 # ---- Stage 2: Runtime ----
