@@ -1,0 +1,136 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3c.org/TR/1999/REC-html401-19991224/loose.dtd">
+<html lang=ja xmlns="http://www.w3.org/1999/xhtml" xml:lang="ja">
+ <head>	<title>HMM Vessel Schedule</title>
+	<meta http-equiv=Content-Type content="text/html; charset=Shift_JIS">
+	<meta http-equiv=Content-Style-Type content="text/css">
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="cache-control" content="no-cache">	<meta http-equiv="refresh" content="1200">
+<script type="text/javascript" src="./js/jquery-1.8.0.min.js"></script>  
+<script type="text/javascript" src="./js/common.js"></script><script type='text/javascript' src="./js/jquery.mousewheel-3.0.4.pack.js"></script>
+<script type='text/javascript' src="./js/jquery.fancybox-1.3.4.pack.js"></script>
+<script type='text/javascript' src="./js/scheduletip.js"></script>
+<link rel="stylesheet" href="css/jquery.fancybox-1.3.4.css" type="text/css"><script type="text/javascript">
+	$(function() {
+		var self = $(this);
+		$(".area_active").css("display","block");
+		$(".areaselector").bind("click", function(){
+			if($(this).hasClass('arrow_up')){
+				$(".areaselector").removeClass('arrow_up');
+				$(".areaselector").addClass('arrow');
+				$(".portlink").css("display","none");
+			}else{
+				if($(this).hasClass('arrow')){
+					$(".areaselector").removeClass('arrow_up');
+					$(".areaselector").not(self).addClass('arrow');
+					$(this).addClass('arrow_up');
+					$(".areaselector").removeClass('activearea');
+					$(this).addClass('activearea');
+					$(".portlink").css("display","none");
+					$("."+$(this).attr("id")).css("display","block");
+				}
+			}
+		});
+	});
+</script>	<link rel="stylesheet" href="css/setting1.css" type="text/css">
+	<link rel="stylesheet" href="css/calender.css" type="text/css">
+	<link rel="stylesheet" href="css/hmm.css" type="text/css">
+	<meta name="title" content="HMM Vessel Schedule">
+	<meta name="description" content="HMM Vessel Schedule">
+	<meta name="keywords" content="HMM, スケジュール, 本船, 入出港, 動静, schedule, movement">
+	
+ </head>
+ <body>	<div id="pagebuilding">
+		<div id="container">
+			<div id="header">
+				<a id="servicelink" href="https://www.hmm21.com/" target="_blank"></a>
+
+			</div>
+			<div id="contents" class="clearfix">
+				<div id="subcontents">					<a href="search.php" id="searchlink">本船検索<br />Search by Vessel</a>
+<div class="areaselector activearea arrow_up" id="areaA">主要港</div><a class="portlink area_active portlink_active areaA" href="index.php?port=13&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 東京</dt><dd>TOKYO</dd></dl></a><a class="portlink area_active areaA" href="index.php?port=11&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 横浜</dt><dd>YOKOHAMA</dd></dl></a><a class="portlink area_active areaA" href="index.php?port=30&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 清水</dt><dd>SHIMIZU</dd></dl></a><a class="portlink area_active areaA" href="index.php?port=35&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 名古屋</dt><dd>NAGOYA</dd></dl></a><a class="portlink area_active areaA" href="index.php?port=40&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 大阪</dt><dd>OSAKA</dd></dl></a><a class="portlink area_active areaA" href="index.php?port=41&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 神戸</dt><dd>KOBE</dd></dl></a><a class="portlink area_active areaA" href="index.php?port=70&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 門司</dt><dd>MOJI</dd></dl></a><a class="portlink area_active areaA" href="index.php?port=77&amp;week=3&amp;area=A" title="スケジュール"><dl><dt>- 博多</dt><dd>HAKATA</dd></dl></a><div class="areaselector arrow" id="areaB">北海道・東北</div><a class="portlink areaB" href="index.php?port=1&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 苫小牧</dt><dd>TOMAKOMAI</dd></dl></a><a class="portlink areaB" href="index.php?port=7&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 石狩</dt><dd>ISHIKARI</dd></dl></a><a class="portlink areaB" href="index.php?port=8&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 釧路</dt><dd>KUSHIRO</dd></dl></a><a class="portlink areaB" href="index.php?port=9&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 函館</dt><dd>HAKODATE</dd></dl></a><a class="portlink areaB" href="index.php?port=2&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 八戸</dt><dd>HACHINOHE</dd></dl></a><a class="portlink areaB" href="index.php?port=16&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 釜石</dt><dd>KAMAISHI</dd></dl></a><a class="portlink areaB" href="index.php?port=3&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 仙台</dt><dd>SENDAI</dd></dl></a><a class="portlink areaB" href="index.php?port=5&amp;week=3&amp;area=B" title="スケジュール"><dl><dt>- 小名浜</dt><dd>ONAHAMA</dd></dl></a><div class="areaselector arrow" id="areaC">関東・東海・関西</div><a class="portlink areaC" href="index.php?port=21&amp;week=3&amp;area=C" title="スケジュール"><dl><dt>- 常陸那珂</dt><dd>HITACHINAKA</dd></dl></a><a class="portlink areaC" href="index.php?port=12&amp;week=3&amp;area=C" title="スケジュール"><dl><dt>- 川崎</dt><dd>KAWASAKI</dd></dl></a><a class="portlink areaC" href="index.php?port=14&amp;week=3&amp;area=C" title="スケジュール"><dl><dt>- 千葉</dt><dd>CHIBA</dd></dl></a><a class="portlink areaC" href="index.php?port=39&amp;week=3&amp;area=C" title="スケジュール"><dl><dt>- 豊橋</dt><dd>TOYOHASHI</dd></dl></a><a class="portlink areaC" href="index.php?port=36&amp;week=3&amp;area=C" title="スケジュール"><dl><dt>- 四日市</dt><dd>YOKKAICHI</dd></dl></a><a class="portlink areaC" href="index.php?port=42&amp;week=3&amp;area=C" title="スケジュール"><dl><dt>- 和歌山</dt><dd>WAKAYAMA</dd></dl></a><div class="areaselector arrow" id="areaD">日本海・北陸</div><a class="portlink areaD" href="index.php?port=19&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 秋田</dt><dd>AKITA</dd></dl></a><a class="portlink areaD" href="index.php?port=17&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 酒田</dt><dd>SAKATA</dd></dl></a><a class="portlink areaD" href="index.php?port=33&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 直江津</dt><dd>NAOETSU</dd></dl></a><a class="portlink areaD" href="index.php?port=24&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 新潟</dt><dd>NIIGATA</dd></dl></a><a class="portlink areaD" href="index.php?port=25&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 伏木富山</dt><dd>FUSHIKITOYAMA</dd></dl></a><a class="portlink areaD" href="index.php?port=26&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 金沢</dt><dd>KANAZAWA</dd></dl></a><a class="portlink areaD" href="index.php?port=27&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 敦賀</dt><dd>TSURUGA</dd></dl></a><a class="portlink areaD" href="index.php?port=28&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 舞鶴</dt><dd>MAIZURU</dd></dl></a><a class="portlink areaD" href="index.php?port=29&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 境港</dt><dd>SAKAIMINATO</dd></dl></a><a class="portlink areaD" href="index.php?port=18&amp;week=3&amp;area=D" title="スケジュール"><dl><dt>- 浜田</dt><dd>HAMADA</dd></dl></a><div class="areaselector arrow" id="areaE">瀬戸内海・四国</div><a class="portlink areaE" href="index.php?port=50&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 水島</dt><dd>MIZUSHIMA</dd></dl></a><a class="portlink areaE" href="index.php?port=67&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 福山</dt><dd>FUKUYAMA</dd></dl></a><a class="portlink areaE" href="index.php?port=51&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 広島</dt><dd>HIROSHIMA</dd></dl></a><a class="portlink areaE" href="index.php?port=68&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 大竹</dt><dd>OTAKE</dd></dl></a><a class="portlink areaE" href="index.php?port=69&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 岩国</dt><dd>IWAKUNI</dd></dl></a><a class="portlink areaE" href="index.php?port=66&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 三田尻中関</dt><dd>MITAJIRINAKANOSEKI</dd></dl></a><a class="portlink areaE" href="index.php?port=62&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 徳山</dt><dd>TOKUYAMA</dd></dl></a><a class="portlink areaE" href="index.php?port=71&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 下関</dt><dd>SHIMONOSEKI</dd></dl></a><a class="portlink areaE" href="index.php?port=65&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 徳島</dt><dd>TOKUSHIMA</dd></dl></a><a class="portlink areaE" href="index.php?port=64&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 高松</dt><dd>TAKAMATSU</dd></dl></a><a class="portlink areaE" href="index.php?port=60&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 伊予三島</dt><dd>IYOMISHIMA</dd></dl></a><a class="portlink areaE" href="index.php?port=63&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 今治</dt><dd>IMABARI</dd></dl></a><a class="portlink areaE" href="index.php?port=61&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 松山</dt><dd>MATSUYAMA</dd></dl></a><a class="portlink areaE" href="index.php?port=76&amp;week=3&amp;area=E" title="スケジュール"><dl><dt>- 高知</dt><dd>KOCHI</dd></dl></a><div class="areaselector arrow" id="areaF">九州</div><a class="portlink areaF" href="index.php?port=100&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 響灘</dt><dd>HIBIKINADA</dd></dl></a><a class="portlink areaF" href="index.php?port=87&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 伊万里</dt><dd>IMARI</dd></dl></a><a class="portlink areaF" href="index.php?port=92&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 長崎</dt><dd>NAGASAKI</dd></dl></a><a class="portlink areaF" href="index.php?port=95&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 熊本</dt><dd>KUMAMOTO</dd></dl></a><a class="portlink areaF" href="index.php?port=96&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 八代</dt><dd>YATSUSHIRO</dd></dl></a><a class="portlink areaF" href="index.php?port=97&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 薩摩川内</dt><dd>SATSUMA SENDAI</dd></dl></a><a class="portlink areaF" href="index.php?port=91&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 志布志</dt><dd>SHIBUSHI</dd></dl></a><a class="portlink areaF" href="index.php?port=90&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 細島</dt><dd>HOSOSHIMA</dd></dl></a><a class="portlink areaF" href="index.php?port=78&amp;week=3&amp;area=F" title="スケジュール"><dl><dt>- 大分</dt><dd>OITA</dd></dl></a>				<a id="tstlink" href="/"></a></div>
+			<div id="maincontents">
+				<a id="tstlink" href="/"></a>
+<p id="pagetitle">HMM Vessel Movement and Exchange Rate<br />Schedule By Port : Tokyo</p><div id="weekmovediv"><a class="lastweek " href="index.php?port=13&week=1">&lt;&lt; WEEK -2</a><a class="lastweek " href="index.php?port=13&week=2">&lt;&lt; WEEK -1</a><a class="thisweek activeweek" href="index.php?port=13&week=3">WEEK 0</a><a class="nextweek " href="index.php?port=13&week=4">WEEK +1 &gt;&gt;</a><a class="nextweek " href="index.php?port=13&week=5">WEEK +2 &gt;&gt;</a></div><div class="right">		<span id="update">Last Update:08/05 13:57</span>
+</div>					<div id="schedule">
+						<div class="oneline" id="dateline">
+<div>08/03(MON)</div><div>08/04(TUE)</div><div>08/05(WED)</div><div>08/06(THU)</div><div>08/07(FRI)</div><div class="saturday">08/08(SAT)</div><div class="holiday">08/09(SUN)</div>								</div>
+<div class="oneline">
+		<div><a href="certificate.php?portcode=13&id=10292488&area=A" title="<dl><dt>Vessel Name</dt><dd>: PANCON SUCCESS</dd><dt>Voyage</dt><dd>: 2625E/2625W</dd><dt>Arrival</dt><dd>: <span class='actual'>2026/08/03 08:05</span></dd><dt>Berthing</dt><dd>: <span class='actual'>2026/08/03 17:49</span></dd><dt>Sailing</dt><dd>: <span class='actual'>2026/08/04 16:15</span></dd><dt>Terminal Name</dt><dd>: FEEDER DEPOT TOKYO</dd><dt>輸入換算レート</dt><dd>: 2026/07/21 &yen;163.55</dd><dt>輸出換算レート</dt><dd>: 2026/07/21 &yen;163.55</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">PANCON SUCCESS</span>2625E/2625W<br /><span class="scheduledate"><span class='actual'>03/17:49</span>-<span class='actual'>04/16:15</span></span><br />FDR/DSRI7</a></div>
+		<div><a href="certificate.php?portcode=13&id=10290067&area=A" title="<dl><dt>Vessel Name</dt><dd>: MARTI STAR II</dd><dt>Voyage</dt><dd>: 2619E/2619W</dd><dt>Arrival</dt><dd>: <span class='actual'>2026/08/04 16:17</span></dd><dt>Berthing</dt><dd>: <span class='actual'>2026/08/04 17:00</span></dd><dt>Sailing</dt><dd>: <span class='actual'>2026/08/05 01:26</span></dd><dt>Terminal Name</dt><dd>: KLINE TOKYO CONTAINER TERMINAL OHI NO.2</dd><dt>輸入換算レート</dt><dd>: 2026/07/19 &yen;163.51</dd><dt>輸出換算レート</dt><dd>: 2026/07/19 &yen;163.51</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">MARTI STAR II</span>2619E/2619W<br /><span class="scheduledate"><span class='actual'>04/17:00</span>-<span class='actual'>05/01:26</span></span><br />FDR/5LUF2</a></div>
+		<div><a href="certificate.php?portcode=13&id=10285119&area=A" title="<dl><dt>Vessel Name</dt><dd>: YM MASCULINITY</dd><dt>Voyage</dt><dd>: 107E/107E</dd><dt>Arrival</dt><dd>: <span>2026/08/05 15:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/05 16:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/06 05:30</span></dd><dt>Terminal Name</dt><dd>: OHI-7 NYTT</dd><dt>輸入換算レート</dt><dd>: 2026/07/26 &yen;165.01</dd><dt>輸出換算レート</dt><dd>: 2026/07/27 &yen;164.69</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">YM MASCULINITY</span>107E/107E<br /><span class="scheduledate"><span>05/16:00</span>-<span>06/05:30</span></span><br />PN1/A8ZD2</a></div>
+		<div><a href="certificate.php?portcode=13&id=10312978&area=A" title="<dl><dt>Vessel Name</dt><dd>: MITRA BHUM</dd><dt>Voyage</dt><dd>: 2618E/2618W</dd><dt>Arrival</dt><dd>: <span>2026/08/06 06:30</span></dd><dt>Berthing</dt><dd>: <span>2026/08/06 07:30</span></dd><dt>Sailing</dt><dd>: <span>2026/08/06 17:00</span></dd><dt>Terminal Name</dt><dd>: KLINE TOKYO CONTAINER TERMINAL OHI NO.2</dd><dt>輸入換算レート</dt><dd>:  </dd><dt>輸出換算レート</dt><dd>: 2026/07/24 &yen;165.01</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">MITRA BHUM</span>2618E/2618W<br /><span class="scheduledate"><span>06/07:30</span>-<span>06/17:00</span></span><br />FDR/S6BK8</a></div>
+		<div><a href="certificate.php?portcode=13&id=10297712&area=A" title="<dl><dt>Vessel Name</dt><dd>: JI YONG</dd><dt>Voyage</dt><dd>: 1041E/1041W</dd><dt>Arrival</dt><dd>: <span>2026/08/07 </span></dd><dt>Berthing</dt><dd>: <span>2026/08/07 </span></dd><dt>Sailing</dt><dd>: <span>2026/08/08 </span></dd><dt>Terminal Name</dt><dd>: FEEDER DEPOT TOKYO</dd><dt>輸入換算レート</dt><dd>: 2026/07/28 &yen;164.82</dd><dt>輸出換算レート</dt><dd>: 2026/07/26 &yen;165.01</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">JI YONG</span>1041E/1041W<br /><span class="scheduledate"><span>07/</span>-<span>08/</span></span><br />FDR/3E8459</a></div>
+		<div><a href="certificate.php?portcode=13&id=10312974&area=A" title="<dl><dt>Vessel Name</dt><dd>: OCEAN DIGNITY</dd><dt>Voyage</dt><dd>: 2616E/2616W</dd><dt>Arrival</dt><dd>: <span>2026/08/08 </span></dd><dt>Berthing</dt><dd>: <span>2026/08/08 </span></dd><dt>Sailing</dt><dd>: <span>2026/08/08 </span></dd><dt>Terminal Name</dt><dd>: KLINE TOKYO CONTAINER TERMINAL OHI NO.2</dd><dt>輸入換算レート</dt><dd>:  </dd><dt>輸出換算レート</dt><dd>: 2026/07/24 &yen;165.01</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">OCEAN DIGNITY</span>2616E/2616W<br /><span class="scheduledate"><span>08/</span>-<span>08/</span></span><br />FDR/VRXX5</a></div>
+		<div><a href="certificate.php?portcode=13&id=10291503&area=A" title="<dl><dt>Vessel Name</dt><dd>: TS PENANG</dd><dt>Voyage</dt><dd>: 2630E/2630W</dd><dt>Arrival</dt><dd>: <span>2026/08/09 </span></dd><dt>Berthing</dt><dd>: <span>2026/08/09 </span></dd><dt>Sailing</dt><dd>: <span>2026/08/09 </span></dd><dt>Terminal Name</dt><dd>: OHI-7 NYTT</dd><dt>輸入換算レート</dt><dd>:  </dd><dt>輸出換算レート</dt><dd>: 2026/07/20 &yen;163.51</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">TS PENANG</span>2630E/2630W<br /><span class="scheduledate"><span>09/</span>-<span>09/</span></span><br />FDR/V7A7461</a></div>
+</div>
+<div class="oneline">
+<div class="half"></div>
+		<div><a href="certificate.php?portcode=13&id=10293845&area=A" title="<dl><dt>Vessel Name</dt><dd>: DONGJIN FORTUNE</dd><dt>Voyage</dt><dd>: 0194S/0194N</dd><dt>Arrival</dt><dd>: <span class='actual'>2026/08/03 14:56</span></dd><dt>Berthing</dt><dd>: <span class='actual'>2026/08/03 15:45</span></dd><dt>Sailing</dt><dd>: <span class='actual'>2026/08/04 00:55</span></dd><dt>Terminal Name</dt><dd>: FEEDER DEPOT TOKYO</dd><dt>輸入換算レート</dt><dd>: 2026/07/25 &yen;165.01</dd><dt>輸出換算レート</dt><dd>: 2026/07/21 &yen;163.55</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">DONGJIN FORTUNE</span>0194S/0194N<br /><span class="scheduledate"><span class='actual'>03/15:45</span>-<span class='actual'>04/00:55</span></span><br />FDR/D7UJ</a></div>
+		<div><a href="certificate.php?portcode=13&id=10297683&area=A" title="<dl><dt>Vessel Name</dt><dd>: HEUNG-A HAIPHONG</dd><dt>Voyage</dt><dd>: 2628S/2628N</dd><dt>Arrival</dt><dd>: <span class='actual'>2026/08/04 17:19</span></dd><dt>Berthing</dt><dd>: <span class='actual'>2026/08/04 17:59</span></dd><dt>Sailing</dt><dd>: <span>2026/08/05 16:00</span></dd><dt>Terminal Name</dt><dd>: FEEDER DEPOT TOKYO</dd><dt>輸入換算レート</dt><dd>:  </dd><dt>輸出換算レート</dt><dd>: 2026/07/24 &yen;165.01</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">HEUNG-A HAIPHONG</span>2628S/2628N<br /><span class="scheduledate"><span class='actual'>04/17:59</span>-<span>05/16:00</span></span><br />FDR/D7NC</a></div>
+		<div><a href="certificate.php?portcode=13&id=10291446&area=A" title="<dl><dt>Vessel Name</dt><dd>: PEGASUS TERA</dd><dt>Voyage</dt><dd>: 2615E/2615W</dd><dt>Arrival</dt><dd>: <span>2026/08/05 16:30</span></dd><dt>Berthing</dt><dd>: <span>2026/08/05 17:30</span></dd><dt>Sailing</dt><dd>: <span>2026/08/06 01:30</span></dd><dt>Terminal Name</dt><dd>: FEEDER DEPOT TOKYO</dd><dt>輸入換算レート</dt><dd>: 2026/07/25 &yen;165.01</dd><dt>輸出換算レート</dt><dd>: 2026/07/26 &yen;165.01</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">PEGASUS TERA</span>2615E/2615W<br /><span class="scheduledate"><span>05/17:30</span>-<span>06/01:30</span></span><br />FDR/D7BH</a></div>
+		<div><a href="certificate.php?portcode=13&id=10297504&area=A" title="<dl><dt>Vessel Name</dt><dd>: YM PLUM</dd><dt>Voyage</dt><dd>: 195W/195W</dd><dt>Arrival</dt><dd>: <span>2026/08/06 07:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/06 08:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/07 06:00</span></dd><dt>Terminal Name</dt><dd>: OHI-4 TOKYO INTERNATIONAL CNTR TMNL CO.,LTD.</dd><dt>輸入換算レート</dt><dd>: 2026/07/27 &yen;164.69</dd><dt>輸出換算レート</dt><dd>: 2026/07/28 &yen;164.82</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">YM PLUM</span>195W/195W<br /><span class="scheduledate"><span>06/08:00</span>-<span>07/06:00</span></span><br />PN1/D5OX5</a></div>
+		<div><a href="certificate.php?portcode=13&id=10286418&area=A" title="<dl><dt>Vessel Name</dt><dd>: LOS ANDES BRIDGE</dd><dt>Voyage</dt><dd>: 0239N/0240S</dd><dt>Arrival</dt><dd>: <span>2026/08/07 15:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/07 16:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/08 05:00</span></dd><dt>Terminal Name</dt><dd>: OHI-7 NYTT</dd><dt>輸入換算レート</dt><dd>: 2026/07/26 &yen;165.01</dd><dt>輸出換算レート</dt><dd>: 2026/07/27 &yen;164.69</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">LOS ANDES BRIDGE</span>0239N/0240S<br /><span class="scheduledate"><span>07/16:00</span>-<span>08/05:00</span></span><br />JKP/3EWK3</a></div>
+		<div><a href="certificate.php?portcode=13&id=10300222&area=A" title="<dl><dt>Vessel Name</dt><dd>: STAR VOYAGER</dd><dt>Voyage</dt><dd>: 2631E/2631W</dd><dt>Arrival</dt><dd>: <span>2026/08/08 </span></dd><dt>Berthing</dt><dd>: <span>2026/08/08 </span></dd><dt>Sailing</dt><dd>: <span>2026/08/09 </span></dd><dt>Terminal Name</dt><dd>: FEEDER DEPOT TOKYO</dd><dt>輸入換算レート</dt><dd>: 2026/07/30 &yen;164.51</dd><dt>輸出換算レート</dt><dd>: 2026/07/30 &yen;164.51</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">STAR VOYAGER</span>2631E/2631W<br /><span class="scheduledate"><span>08/</span>-<span>09/</span></span><br />FDR/D7FU</a></div>
+<div class="half"></div>
+</div>
+<div class="oneline">
+<div class="nodata"></div>
+<div class="nodata"></div>
+<div class="half"></div>
+		<div><a href="certificate.php?portcode=13&id=10294038&area=A" title="<dl><dt>Vessel Name</dt><dd>: ONE MISSION</dd><dt>Voyage</dt><dd>: 088W/</dd><dt>Arrival</dt><dd>: <span>2026/08/05 18:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/05 19:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/06 16:30</span></dd><dt>Terminal Name</dt><dd>: OHI-7 NYTT</dd><dt>輸入換算レート</dt><dd>: 2026/07/26 &yen;165.01</dd><dt>輸出換算レート</dt><dd>:  </dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">ONE MISSION</span>088W/<br /><span class="scheduledate"><span>05/19:00</span>-<span>06/16:30</span></span><br />PS1/V7VS5</a></div>
+		<div><a href="certificate.php?portcode=13&id=10299028&area=A" title="<dl><dt>Vessel Name</dt><dd>: ONE REASSURANCE</dd><dt>Voyage</dt><dd>: /256E</dd><dt>Arrival</dt><dd>: <span>2026/08/06 07:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/06 08:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/07 09:00</span></dd><dt>Terminal Name</dt><dd>: OHI-7 NYTT</dd><dt>輸入換算レート</dt><dd>:  </dd><dt>輸出換算レート</dt><dd>: 2026/07/28 &yen;164.82</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">ONE REASSURANCE</span>/256E<br /><span class="scheduledate"><span>06/08:00</span>-<span>07/09:00</span></span><br />PS1/9V3808</a></div>
+		<div><a href="certificate.php?portcode=13&id=10286403&area=A" title="<dl><dt>Vessel Name</dt><dd>: GLORY GUANDONG</dd><dt>Voyage</dt><dd>: 2630E/2630W</dd><dt>Arrival</dt><dd>: <span>2026/08/07 PM</span></dd><dt>Berthing</dt><dd>: <span>2026/08/07 PM</span></dd><dt>Sailing</dt><dd>: <span>2026/08/08 AM</span></dd><dt>Terminal Name</dt><dd>: OHI-4 TOKYO INTERNATIONAL CNTR TMNL CO.,LTD.</dd><dt>輸入換算レート</dt><dd>: 2026/07/17 &yen;163.51</dd><dt>輸出換算レート</dt><dd>:  </dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">GLORY GUANDONG</span>2630E/2630W<br /><span class="scheduledate"><span>07/PM</span>-<span>08/AM</span></span><br />FDR/VRQO4</a></div>
+		<div><a href="certificate.php?portcode=13&id=10305859&area=A" title="<dl><dt>Vessel Name</dt><dd>: SITC KANTO</dd><dt>Voyage</dt><dd>: 2617N/2618S</dd><dt>Arrival</dt><dd>: <span>2026/08/08 15:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/08 16:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/09 05:00</span></dd><dt>Terminal Name</dt><dd>: OHI-4 TOKYO INTERNATIONAL CNTR TMNL CO.,LTD.</dd><dt>輸入換算レート</dt><dd>:  </dd><dt>輸出換算レート</dt><dd>: 2026/07/30 &yen;164.51</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">SITC KANTO</span>2617N/2618S<br /><span class="scheduledate"><span>08/16:00</span>-<span>09/05:00</span></span><br />FDR/VROR6</a></div>
+<div class="half"></div>
+</div>
+<div class="oneline">
+<div class="nodata"></div>
+<div class="nodata"></div>
+<div class="nodata"></div>
+<div class="half"></div>
+		<div><a href="certificate.php?portcode=13&id=10302569&area=A" title="<dl><dt>Vessel Name</dt><dd>: ASL HAIPHONG</dd><dt>Voyage</dt><dd>: 2609E/2609W</dd><dt>Arrival</dt><dd>: <span>2026/08/06 14:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/06 15:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/07 05:30</span></dd><dt>Terminal Name</dt><dd>: KLINE TOKYO CONTAINER TERMINAL OHI NO.2</dd><dt>輸入換算レート</dt><dd>: 2026/07/26 &yen;165.01</dd><dt>輸出換算レート</dt><dd>: 2026/07/19 &yen;163.51</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">ASL HAIPHONG</span>2609E/2609W<br /><span class="scheduledate"><span>06/15:00</span>-<span>07/05:30</span></span><br />FDR/5LJA9</a></div>
+<div class="nodata"></div>
+		<div><a href="certificate.php?portcode=13&id=10294053&area=A" title="<dl><dt>Vessel Name</dt><dd>: ONE CONTRIBUTION</dd><dt>Voyage</dt><dd>: 066W/066W</dd><dt>Arrival</dt><dd>: <span>2026/08/08 17:00</span></dd><dt>Berthing</dt><dd>: <span>2026/08/08 18:00</span></dd><dt>Sailing</dt><dd>: <span>2026/08/09 11:00</span></dd><dt>Terminal Name</dt><dd>: KLINE TOKYO CONTAINER TERMINAL OHI NO.2</dd><dt>輸入換算レート</dt><dd>: 2026/07/29 &yen;164.69</dd><dt>輸出換算レート</dt><dd>: 2026/07/30 &yen;164.51</dd><dt>備考</dt><dd class='notesdd'> </dd></dl>"><span class="vesselname">ONE CONTRIBUTION</span>066W/066W<br /><span class="scheduledate"><span>08/18:00</span>-<span>09/11:00</span></span><br />PS3/7KPZ</a></div>
+<div class="half"></div>
+</div>
+					</div>
+					<div id="toggle"><label class="toggle_mvonly"><input type="checkbox" id="show_mvonly"					></label></div><div id="toggletext">Show Main Vessel Only</div>
+					<div id="displaynotes">
+					カレンダー表示時間の見方：（左）着岸時間 / （右）出港時間<br />
+					黒字：予定 (Black：Planned schedules)　<span class="actual">赤字：確定 (Red：Confirmed time)</span>
+					<br />
+					</div>
+				</div>
+	            <div id="adbanner">
+					<ul id="imagephoto">    				</ul>
+	            </div>
+<script type="text/javascript">
+$(function() {	$('#imagephoto').autoChanger(); });
+</script>			</div>
+			<div id="footer">
+				<a href="disclaimer.php">利用に関して</a><br />Copyright TST CORPORATION All Rights Reserved.
+			</div>
+		</div>
+	</div>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ED2EM6B8QV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ED2EM6B8QV');
+</script>
+
+<script type="text/javascript">
+$(function() {
+	$("#show_mvonly").bind("change", function(){
+		if($(this).prop('checked')){
+			location.href = './index.php?port=13&week=3&area=A&type=1';
+		}else{
+			location.href = './index.php?port=13&week=3&area=A&type=0';
+		}
+	});
+;});
+</script>
+	</body></html>
